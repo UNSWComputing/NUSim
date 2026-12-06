@@ -12,18 +12,23 @@ fields:
 # team's (x, y) in metres, in its own -x half; the other team is the point-mirror (-x, -y),
 # turned to face the other way. The first robot is the main robot -- the one NUbots controls --
 # each robot has an independent controller and sensor stream. The dimensions are the field's (HSL M-Field).
+#
+# Set to the runswift lab field (9 x 6 m, runswift_configs/dimension.yaml) on 2026-12-06. The
+# kidsize scene has the same outline and goals; only its goal/penalty-area paint differs.
+# HSL M-Field values: field middle, length 14.0, width 9.0, centre_circle_radius 1.5,
+# penalty_mark_distance 2.0, attacker [-2.0, 0.0], goalkeeper [-6.5, 0.0], wings [[-3.0, 2.5], [-3.0, -2.5]].
 game:
-  field: middle
-  length: 14.0
-  width: 9.0
-  centre_circle_radius: 1.5
-  penalty_mark_distance: 2.0 # from the goal line
+  field: kidsize
+  length: 9.0
+  width: 6.0
+  centre_circle_radius: 0.75
+  penalty_mark_distance: 1.5 # from the goal line
   # With --on-field-positions, kickoff positions facing +x, taken in this order as n grows:
   # the attacker (1v1), goalkeeper (2v2), left wing (3v3), right wing (4v4). Robots 5 to 11 are
   # spread evenly through the rest of the half, outside the centre circle.
-  attacker: [-2.0, 0.0] # just outside the centre circle
-  goalkeeper: [-6.5, 0.0]
-  wings: [[-3.0, 2.5], [-3.0, -2.5]]
+  attacker: [-1.0, 0.0] # just outside the centre circle
+  goalkeeper: [-4.0, 0.0]
+  wings: [[-2.0, 1.5], [-2.0, -1.5]]
   # Otherwise the team lines up `sideline_offset` m outside the touchlines facing into the field,
   # two at a time on alternate sides (-y first). Each side starts level with the penalty mark and
   # fills towards the halfway line every `sideline_spacing` m.
