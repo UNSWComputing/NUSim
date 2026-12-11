@@ -37,6 +37,7 @@ list(APPEND CMAKE_PREFIX_PATH "${CMAKE_CURRENT_SOURCE_DIR}/.deps/install" "/opt/
 include(cmake/FetchNUClear.cmake)
 include(cmake/FetchJson.cmake)
 include(cmake/FetchGlfw.cmake)
+include(cmake/FetchImGui.cmake)
 include(cmake/MuJoCoTarget.cmake)
 
 find_package(Threads REQUIRED)
@@ -91,11 +92,17 @@ foreach(role_file ${role_files})
 endforeach()
 
 # Legacy single-binary entry (kept during the roles transition; exercised by the contract test). Equivalent to the
-# sim/soccer role minus Camera/Supervisor.
+# sim/soccer role minus Camera.
 add_executable(k1_mujoco_sim src/main.cpp)
 target_link_libraries(
-  k1_mujoco_sim PRIVATE k1sim_module_consolelog k1sim_module_simulation k1sim_module_sdkbridge k1sim_module_locomotion
-                        k1sim_module_viewer k1sim_shared
+  k1_mujoco_sim
+  PRIVATE k1sim_module_consolelog
+          k1sim_module_simulation
+          k1sim_module_sdkbridge
+          k1sim_module_locomotion
+          k1sim_module_supervisor
+          k1sim_module_viewer
+          k1sim_shared
 )
 
 enable_testing()
